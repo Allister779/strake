@@ -209,6 +209,8 @@ pub fn ui(ui: &mut egui::Ui, st: &mut AppState) {
     let mut jump = None;
     let clock = st.clock();
     let offset = st.current_log().map_or(0.0, |l| l.offset());
+    // Selectable labels would take the clicks meant for their row; a row's menu copies it.
+    ui.style_mut().interaction.selectable_labels = false;
     let mut table = TableBuilder::new(ui);
     // Compared in timeline time, as the cursor is kept: converting to the log's time and
     // back can differ in the last bit, which would scroll again after a click.
@@ -253,9 +255,18 @@ pub fn ui(ui: &mut egui::Ui, st: &mut AppState) {
                 row.col(|ui| {
                     ui.add(egui::Label::new(&r.text).truncate());
                 });
-                if row.response().clicked() {
+                let resp = row.response();
+                if resp.clicked() {
                     jump = Some(r.t);
                 }
+                resp.context_menu(|ui| {
+                    if ui.button("Copy message").clicked() {
+                        ui.ctx().copy_text(r.text.clone());
+                    }
+                    if ui.button("Copy row").clicked() {
+                        ui.ctx().copy_text(format!("{}\t{}\t{}", clock.fmt(r.t + offset), r.kind, r.text));
+                    }
+                });
             });
         });
     if let Some(t) = jump {

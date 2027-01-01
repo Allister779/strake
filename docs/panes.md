@@ -8,8 +8,9 @@ any of them from **Window → Panes** (grouped into **Views**, **Log data**, and
 ![Events & messages](img/events.png)
 
 One timeline of text messages (`MSG`), events (`EV`), errors, mode changes and parameter
-changes. Click a row to move the cursor there; the list scrolls to follow the cursor. Type
-in **Filter** to search, and use the switches to choose which kinds are listed.
+changes. Click a row to move the cursor there; the list scrolls to follow the cursor.
+Right-click a row to copy its message, or the whole row. Type in **Filter** to search, and use
+the switches to choose which kinds are listed.
 
 New mission, fence and rally point versions are listed as events too (`Fence 2 of 2: 6
 items`).
@@ -149,7 +150,8 @@ One message's rows, with every field, including text and arrays, as raw logged v
   messages' fields need their message name: `Status < 3 && BAT.Volt < 11`.
 - **Plot range only** limits the list to the time shown in the plots, and to the time the
   [filter](plots.md#filter) keeps.
-- The row at the cursor is highlighted; click a row to move the cursor there.
+- The row at the cursor is highlighted; click a row to move the cursor there. Right-click a
+  row to copy it.
 - **Export CSV…** saves the rows.
 
 Right-click a message in Fields to show its rows, or to export it as CSV.

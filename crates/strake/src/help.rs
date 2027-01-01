@@ -251,7 +251,7 @@ fn start(ui: &mut Ui) {
     bullets(
         ui,
         &[
-            "Events & messages lists text messages, events, errors, mode changes and parameter changes in one timeline.",
+            "Events & messages lists text messages, events, errors, mode changes and parameter changes in one timeline. Click a row to move the cursor there; right-click it to copy it.",
             "Info summarizes the log: vehicle, flight, health checks, faults (watchdog resets, internal errors, main loop stalls), hardware (with DroneCAN devices: name, firmware, unique ID, heartbeat and what each is used for; each CAN bus's frame rates and errors; and a thrust curve from MOT_THST_EXPO, MOT_SPIN_MIN/MAX, battery scaling and MOT_THST_HOVER; Show thrust curve in the command palette opens it), system performance (loop timing, CPU load, free memory and each thread's stack use), and the files ArduPilot logged (serial ports, threads, memory, the board's hwdef, Lua scripts), which you can read or save. Click a thread to plot its free stack. Check firmware releases looks the firmware commits up among ArduPilot's releases on GitHub (only the commits are sent, and only when you click it). A file that ends partway through its last record is common and does no harm; other bytes that couldn't be read are a warning. ArduPilot logs 16 characters of a file name: one ending in … may have lost its end.",
             "Notes mark a moment or a stretch of the flight with text. Press N in a plot to add one. The Notes, parameters & rows page has more.",
             "The Window menu switches workspaces (sets of panes arranged for a job), saves your own, and reopens closed panes and plots. Window → Panes groups the panes as Views, Log data and Analysis.",
@@ -628,7 +628,7 @@ fn panes(ui: &mut Ui) {
         &[
             "Shows one message's rows, with every field, as logged. Right-click a message in Fields to show it here.",
             "Filter the rows with a condition, such as Status < 3. Bare names are fields of the message shown; other messages' fields need their name (BAT.Volt < 11).",
-            "Plot range only limits the rows to the time in the plots. Click a row to move the cursor there. Export CSV… saves the rows.",
+            "Plot range only limits the rows to the time in the plots. Click a row to move the cursor there; right-click it to copy it. Export CSV… saves the rows.",
         ],
     );
     heading(ui, "XY plot");

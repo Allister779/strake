@@ -249,6 +249,8 @@ pub fn ui(ui: &mut egui::Ui, st: &mut AppState) {
     let mut jump = None;
     let clock = st.clock();
     egui::ScrollArea::horizontal().auto_shrink([false, false]).show(ui, |ui| {
+        // Selectable labels would take the clicks meant for their row; a row's menu copies it.
+        ui.style_mut().interaction.selectable_labels = false;
         let mut table = TableBuilder::new(ui).id_salt(("rows", &t.name, rs.field.as_deref().unwrap_or("")));
         if st.shared.cursor_t != rs.followed || (rebuilt && !grew) {
             rs.followed = st.shared.cursor_t;
@@ -296,9 +298,20 @@ pub fn ui(ui: &mut egui::Ui, st: &mut AppState) {
                             }
                         });
                     }
-                    if row.response().clicked() {
+                    let resp = row.response();
+                    if resp.clicked() {
                         jump = Some(t.time[r]);
                     }
+                    resp.context_menu(|ui| {
+                        if ui.button("Copy row").clicked() {
+                            let mut text = clock.fmt(t.time[r] + offset);
+                            for &i in &fields {
+                                text.push('\t');
+                                text.push_str(&t.columns[i].display(r).to_string());
+                            }
+                            ui.ctx().copy_text(text);
+                        }
+                    });
                 });
             });
     });

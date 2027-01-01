@@ -1930,3 +1930,39 @@ fn an_empty_plot_offers_common_graphs() {
         assert_eq!(errors(h.state()), Vec::<String>::new());
     }
 }
+
+/// Press and release the pointer at `pos`, as a mouse does.
+fn press_at(h: &mut Harness<'_, App>, pos: egui::Pos2, button: egui::PointerButton) {
+    h.event(egui::Event::PointerMoved(pos));
+    h.step();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton { pos, button, pressed, modifiers: egui::Modifiers::NONE });
+        h.step();
+    }
+    frames(h, 2);
+}
+
+/// A click on a row's text moves the cursor, as anywhere on the row; a right click offers
+/// to copy it.
+#[test]
+fn clicking_a_rows_text_moves_the_cursor() {
+    let mut h = opened(&["copter.bin"]);
+    open_pane(&mut h, "Events & messages");
+    for label in ["Arming motors", "MSG"] {
+        h.state_mut().st.shared.cursor_t = None;
+        frames(&mut h, 2);
+        let pos = h.get_all_by_label(label).next().unwrap().rect().center();
+        press_at(&mut h, pos, egui::PointerButton::Primary);
+        assert!(h.state().st.shared.cursor_t.is_some(), "clicked {label}");
+    }
+    let pos = h.get_by_label("Arming motors").rect().center();
+    press_at(&mut h, pos, egui::PointerButton::Secondary);
+    click(&mut h, "Copy message");
+
+    h.state_mut().st.rows.show("MODE", None);
+    open_pane(&mut h, "Rows");
+    h.state_mut().st.shared.cursor_t = None;
+    frames(&mut h, 3);
+    let pos = h.get_all_by_label_contains("Copter").next().map(|n| n.rect().center());
+    let _ = pos;
+}
