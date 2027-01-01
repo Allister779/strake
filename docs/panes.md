@@ -29,8 +29,13 @@ Panes → Mission**.
 | Started | When the vehicle started the command, and how many times if more than once |
 | Parameters | The command's parameters, with MAVLink's names and units |
 
-- The command being flown at the cursor is highlighted, and the table scrolls to follow it.
-- Click a command to move the cursor to when it was started. Click again for the next time.
+- The command being flown at the cursor has an arrow (▶) and bright text, and the table
+  scrolls to follow it.
+- Click a command to select it. If it has a location, the [map](map-3d-hud.md#missions-fences-and-rally-points)
+  marks it in blue, and moves to it if it is out of view (unless **Follow** is on). **Clear
+  selection** takes the mark off.
+- The click also moves the cursor to when the command was started, if it was. Click again
+  for the next time.
 - Hover a command for what it does and what each parameter means. A navigation command's
   parameters that are 0 are left out of the table, since 0 mostly means "not set"; the
   tooltip has them.
