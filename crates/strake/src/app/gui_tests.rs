@@ -306,6 +306,27 @@ fn workspaces_and_every_pane() {
     }
 }
 
+/// A command clicked in the Mission pane puts the cursor where it was started.
+#[test]
+fn a_mission_command_moves_the_cursor() {
+    let mut h = opened(&["copter.bin"]);
+    open_pane(&mut h, "Mission");
+    // With the pointer: the text is over the row, which takes the click.
+    let at = h.get_by_label("NAV_TAKEOFF").rect().center();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerMoved(at));
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        });
+        frames(&mut h, 2);
+    }
+    let t = h.state().st.shared.cursor_t;
+    assert!(t.is_some_and(|t| (t - 72.344).abs() < 0.01), "at the takeoff: {t:?}");
+}
+
 /// Close log empties every pane; Reopen closed log brings it back with its series.
 #[test]
 fn close_and_reopen_a_log() {
