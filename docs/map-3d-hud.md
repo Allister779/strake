@@ -125,7 +125,9 @@ the vehicle at the cursor in its logged attitude.
     ground (Start on ground doesn't apply);
   - subs: exactly as logged, below the surface and the seafloor alike.
 
-  The readout still gives the logged altitude.
+  Both this and Start on ground change only the picture. The readout still gives the logged
+  altitude, and the height above ground (`agl`) is that less the terrain's height, so it may
+  not read 0 on the ground.
 - **Plot terrain** samples the elevation data along the track and plots it as `DEM.Alt`,
   beside `TERR.TerrH` when the log has it. The [vertical profile](#vertical-profile)'s
   right-click menu has it too.
